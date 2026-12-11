@@ -129,7 +129,7 @@ body {
   --accent-foreground: var(--tool-fg);
   --destructive: var(--tool-danger, #cf222e);
   --border: var(--tool-line);
-  --input: var(--tool-line);
+  --input: var(--tool-field-line, var(--tool-line));
   --ring: var(--tool-focus);
   --radius: var(--tool-radius);
 }
@@ -147,7 +147,7 @@ body {
   }
   :focus-visible {
     outline: 3px solid var(--tool-focus);
-    outline-offset: 3px;
+    outline-offset: var(--tool-focus-offset, 3px);
   }
   html {
     @apply font-sans;

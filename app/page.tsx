@@ -484,16 +484,21 @@ export default function Home() {
           </section>
         </div>
 
-        <section className="my-20 border-t border-tool-line pt-[30px]">
+        <section className="mt-20 mb-12 border-t border-tool-line pt-[30px]">
           <h2 className="mb-[26px] text-[clamp(30px,3.2vw,42px)] leading-tight font-medium tracking-[-0.035em]">Printing notes.</h2>
           <div className="grid gap-[18px] text-sm leading-[1.65] md:grid-cols-3 md:gap-9">
             <p className="max-w-[46ch]">The download lays the body and lid out side by side, ready to print. The lid plug sits 4.4 mm into the body, and each capacity already leaves room for it.</p>
             <p className="max-w-[46ch]">If your printer runs tight or loose, nudge the fit tolerance a tenth of a millimetre at a time. Negative tightens the lid, positive loosens it.</p>
             <p className="max-w-[46ch]">With artwork on the lid, you get a second STL: a 0.2 mm modifier aligned to the lid. Import both together and assign the modifier a second filament.</p>
           </div>
-          <p className="mt-[30px] text-xs text-tool-muted">Logos come from the <a href="https://github.com/rstudio/hex-stickers" className="underline underline-offset-[0.25em]">rstudio/hex-stickers</a> collection. The source for this tool is on <a href="https://github.com/blairj09/hex-holder" className="underline underline-offset-[0.25em]">GitHub</a>.</p>
+          <p className="mt-[30px] text-xs text-tool-muted">Logos come from the <a href="https://github.com/rstudio/hex-stickers" className="underline underline-offset-[0.25em]">rstudio/hex-stickers</a> collection.</p>
         </section>
       </div>
+
+      <footer className="mx-auto mb-8 flex w-[min(1280px,92%)] gap-5 border-t border-tool-line pt-4 text-xs text-tool-muted">
+        <a href="https://jamesblair.me" className="hover:text-tool-fg hover:underline">Made by James Blair</a>
+        <a href="https://github.com/blairj09/hex-holder" className="hover:text-tool-fg hover:underline">Source</a>
+      </footer>
 
       <Dialog open={catalogOpen} onOpenChange={setCatalogOpen}>
         <DialogContent className="h-[min(720px,calc(100vh-2rem))] min-h-0 max-w-[calc(100%-2rem)] grid-rows-[auto_auto_minmax(0,1fr)] gap-3.5 overflow-hidden border border-tool-fg bg-tool-bg p-[22px] ring-0 sm:max-w-[820px]" aria-describedby="hex-logo-catalog-description">
@@ -501,7 +506,7 @@ export default function Home() {
             <DialogTitle className="text-[28px] leading-tight font-medium tracking-[-0.035em]">Browse hex logos</DialogTitle>
             <DialogDescription id="hex-logo-catalog-description" className="text-[13px] text-tool-muted">Pick a logo from the rstudio/hex-stickers collection. Its badge background is removed for the lid.</DialogDescription>
           </DialogHeader>
-          <Input value={catalogQuery} onChange={(event) => setCatalogQuery(event.currentTarget.value)} placeholder="Search logos" aria-label="Search hex logo collection" className="h-11 border-tool-line bg-tool-card px-3 text-sm" />
+          <Input value={catalogQuery} onChange={(event) => setCatalogQuery(event.currentTarget.value)} placeholder="Search logos" aria-label="Search hex logo collection" className="h-11 border-[var(--tool-field-line,var(--tool-line))] bg-tool-card px-3 text-sm" />
           <div className="min-h-0 overflow-y-auto overscroll-contain [scrollbar-gutter:stable]">
             {catalogState === 'loading' || catalogState === 'idle' ? (
               <div className="grid min-h-48 place-items-center text-sm text-tool-muted"><LoaderCircle className="size-5 animate-spin" aria-label="Loading logos" /></div>
@@ -548,7 +553,7 @@ function DimensionControl({ label, detail, value, min, max, step, unit = 'mm', d
       <div className="mb-2.5 flex items-center justify-between gap-3">
         <div className="min-w-0"><Label htmlFor={id} className="text-sm font-semibold">{label}</Label>{detail && <p className="mt-0.5 text-xs text-tool-muted">{detail}</p>}</div>
         <div className="relative w-[104px] shrink-0">
-          <Input id={id} type="number" inputMode="decimal" value={displayPrecision === undefined ? value : value.toFixed(displayPrecision)} min={min} max={max} step={step} disabled={disabled} onChange={(event) => { const next = event.currentTarget.valueAsNumber; if (Number.isFinite(next)) onChange(clamp(next, min, max)); }} onBlur={(event) => { event.currentTarget.value = displayPrecision === undefined ? String(value) : value.toFixed(displayPrecision); }} className="h-[38px] border-tool-line bg-tool-card pr-[38px] text-right text-sm tabular-nums" />
+          <Input id={id} type="number" inputMode="decimal" value={displayPrecision === undefined ? value : value.toFixed(displayPrecision)} min={min} max={max} step={step} disabled={disabled} onChange={(event) => { const next = event.currentTarget.valueAsNumber; if (Number.isFinite(next)) onChange(clamp(next, min, max)); }} onBlur={(event) => { event.currentTarget.value = displayPrecision === undefined ? String(value) : value.toFixed(displayPrecision); }} className="h-[38px] border-[var(--tool-field-line,var(--tool-line))] bg-tool-card pr-[38px] text-right text-sm tabular-nums" />
           <span className="pointer-events-none absolute top-1/2 right-2.5 -translate-y-1/2 text-xs text-tool-muted">{unit}</span>
         </div>
       </div>
@@ -571,7 +576,7 @@ function ChoiceGroup({ label, hideLabel = false, detail, value, options, onChang
         {options.map(([option, text], index) => (
           <label key={option} className={`relative ${firstFullWidth && index === 0 ? 'col-span-2' : ''}`}>
             <input type="radio" name={name} value={option} checked={value === option} disabled={disabled} onChange={() => onChange(option)} className="peer sr-only" />
-            <span className={`rounded-[var(--tool-radius)] flex min-h-11 cursor-pointer items-center justify-center border px-2.5 py-2 text-center text-sm transition peer-focus-visible:outline-3 peer-focus-visible:outline-offset-3 peer-focus-visible:outline-tool-focus peer-disabled:cursor-not-allowed ${value === option ? 'border-tool-accent-line bg-tool-accent font-semibold text-tool-accent-fg' : 'border-tool-line bg-tool-card font-medium hover:border-tool-fg'}`}>{text}</span>
+            <span className={`rounded-[var(--tool-radius)] flex min-h-11 cursor-pointer items-center justify-center border px-2.5 py-2 text-center text-sm transition peer-focus-visible:outline-3 peer-focus-visible:outline-offset-3 peer-focus-visible:outline-tool-focus peer-disabled:cursor-not-allowed ${value === option ? 'border-tool-accent-line bg-tool-accent font-semibold text-tool-accent-fg' : 'border-[var(--tool-field-line,var(--tool-line))] bg-tool-card font-medium hover:border-tool-fg'}`}>{text}</span>
           </label>
         ))}
       </div>
