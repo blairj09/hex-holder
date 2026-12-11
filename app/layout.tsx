@@ -1,11 +1,6 @@
 import type { Metadata } from 'next';
-import { Geist, Geist_Mono } from 'next/font/google';
+import { Geist_Mono } from 'next/font/google';
 import './globals.css';
-
-const geistSans = Geist({
-  variable: '--font-geist-sans',
-  subsets: ['latin'],
-});
 
 const geistMono = Geist_Mono({
   variable: '--font-geist-mono',
@@ -14,7 +9,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: 'Hex Sticker Holder',
-  description: 'Create printable hex sticker holders and lid artwork in your browser.',
+  description: 'Design a 3D-printable holder for your hex sticker collection, with optional lid artwork, and download the STL.',
 };
 
 export default function RootLayout({
@@ -24,8 +19,15 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
+      <head>
+        {/* Optional host theme. Wherever the tool is served, that origin's
+            /brand/brand.css can override the --tool-* variables in
+            globals.css. With no such file the neutral defaults stay. */}
+        {/* oxlint-disable-next-line next/no-css-tags -- the host theme is a runtime, same-origin sheet that is not part of the build. */}
+        <link rel="stylesheet" href="/brand/brand.css" precedence="brand" />
+      </head>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${geistMono.variable} antialiased`}
       >
         {children}
       </body>
