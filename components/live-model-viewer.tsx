@@ -109,6 +109,23 @@ function makeLine(points: number[], color: string) {
 
 const ROTATION_HANDLE_OFFSET = 3.7;
 
+// 3D colors come from the same --tool-* contract as the page, so a host theme
+// restyles the preview too.
+let stageAccentColor = '#f2c94c';
+
+function readToolColor(element: Element, name: string, fallback: string) {
+  // Resolve through a probe so any CSS color syntax (oklch, color-mix, names)
+  // arrives as rgb() that three.js understands.
+  if (!getComputedStyle(element).getPropertyValue(name).trim()) return fallback;
+  const probe = document.createElement('span');
+  probe.style.display = 'none';
+  probe.style.color = `var(${name})`;
+  element.appendChild(probe);
+  const resolved = getComputedStyle(probe).color;
+  probe.remove();
+  return resolved && resolved.startsWith('rgb') ? resolved.replace(/rgba\(([^,]+),([^,]+),([^,]+),[^)]*\)/, 'rgb($1,$2,$3)') : fallback;
+}
+
 function addLogoTransformControls(model: THREE.Group) {
   const lid = model.getObjectByName('holder-lid');
   const logo = model.getObjectByName('lid-svg-logo');
@@ -123,7 +140,7 @@ function addLogoTransformControls(model: THREE.Group) {
   controls.name = 'logo-transform-controls';
   controls.userData = { minX: box.min.x, maxX: box.max.x, minZ: box.min.z, maxZ: box.max.z };
   const frameY = -0.22;
-  const frameColor = '#e8ed62';
+  const frameColor = stageAccentColor;
   const outline = makeLine([
     box.min.x, frameY, box.min.z, box.max.x, frameY, box.min.z,
     box.max.x, frameY, box.min.z, box.max.x, frameY, box.max.z,
@@ -283,7 +300,9 @@ export function LiveModelViewer(props: ViewerProps) {
     const container = mount.current;
     if (!container) return;
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color('#24251f');
+    const stageColor = new THREE.Color(readToolColor(container, '--tool-stage', '#2a2e35'));
+    scene.background = stageColor;
+    stageAccentColor = readToolColor(container, '--tool-stage-accent', stageAccentColor);
     const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 2000);
     camera.position.set(115, 82, 135);
     const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
@@ -460,7 +479,13 @@ export function LiveModelViewer(props: ViewerProps) {
     window.addEventListener('keydown', onKeyDown);
 
     let frame = 0;
+    let themeCheck = 0;
     const renderFrame = () => {
+      // A host brand sheet can arrive after mount; pick up its stage colors.
+      if (themeCheck++ % 30 === 0) {
+        stageColor.setStyle(readToolColor(container, '--tool-stage', '#2a2e35'));
+        stageAccentColor = readToolColor(container, '--tool-stage-accent', stageAccentColor);
+      }
       controls.update();
       renderer.render(scene, camera);
       frame = requestAnimationFrame(renderFrame);
@@ -671,7 +696,7 @@ export function LiveModelViewer(props: ViewerProps) {
         className="absolute inset-0 cursor-grab touch-none overflow-hidden [&>canvas]:block active:cursor-grabbing"
         aria-label="Rotatable 3D model of the hex sticker holder"
       />
-      <div className="pointer-events-none absolute bottom-3.5 left-4 border border-[#3c3e33] bg-[#24251f]/80 px-2.5 py-1.5 text-[11px] text-[#babbac]">
+      <div className="pointer-events-none absolute bottom-3.5 left-4 rounded-[var(--tool-radius)] border border-[var(--tool-stage-line)] bg-[var(--tool-stage)]/80 px-2.5 py-1.5 text-[11px] text-[var(--tool-stage-fg)] opacity-80">
         Drag to rotate · Scroll to zoom
       </div>
     </div>

@@ -337,27 +337,15 @@ export default function Home() {
   const visibleCatalogLogos = catalogLogos.filter((logo) => logo.name.toLowerCase().includes(catalogQuery.trim().toLowerCase()));
 
   return (
-    <main className="min-h-screen bg-jb-paper text-jb-ink">
-      <header className="mx-auto flex w-[min(1280px,90%)] items-center justify-between gap-6 py-6">
-        <a href="https://jamesblair.me/" className="text-[28px] leading-tight font-bold tracking-[-0.035em] whitespace-nowrap hover:no-underline">James Blair.</a>
-        <nav aria-label="Main navigation" className="flex items-center gap-6 text-[13px] font-medium">
-          <a href="https://jamesblair.me/projects/" className="inline-flex min-h-11 items-center underline decoration-2 underline-offset-[0.25em]">Projects</a>
-          <a href="https://jamesblair.me/talks/" className="hidden min-h-11 items-center hover:underline sm:inline-flex">Talks</a>
-          <a href="https://jamesblair.me/stat-121/" className="hidden min-h-11 items-center hover:underline sm:inline-flex">Teaching</a>
-        </nav>
-      </header>
-
-      <div className="mx-auto w-[min(1280px,90%)]">
-        <section className="-mx-[1.5%] mt-2 mb-9 bg-jb-citron px-[5%] pt-9 pb-8 text-[#24251f]">
-          <p className="mb-[18px] text-xs font-medium"><a href="https://jamesblair.me/projects/" className="underline underline-offset-[0.25em]">Projects</a> / Tool</p>
-          <h1 className="text-[clamp(40px,5.2vw,72px)] leading-[1.02] font-semibold tracking-[-0.04em]">
-            Hex Sticker Holder.<br /><span className="text-jb-citron-ink">Print your stack.</span>
-          </h1>
-          <p className="mt-[22px] max-w-[560px] text-[15px] leading-[1.7]">Pick how many stickers you want to keep, choose a finish, add artwork to the lid if you like, and download an STL that’s ready for your slicer.</p>
-        </section>
+    <main className="min-h-screen bg-tool-bg text-tool-fg">
+      <div className="mx-auto w-[min(1280px,92%)] py-8">
+        <header className="mb-8 max-w-[640px]">
+          <h1 className="text-[clamp(32px,4.2vw,52px)] leading-[1.05] font-semibold tracking-[-0.035em]">Hex Sticker Holder</h1>
+          <p className="mt-3 text-[15px] leading-[1.65] text-tool-muted">Pick how many stickers you want to keep, choose a finish, add artwork to the lid if you like, and download an STL that’s ready for your slicer.</p>
+        </header>
 
         <div className="grid items-start gap-7 md:grid-cols-[minmax(290px,340px)_minmax(0,1fr)]">
-          <section className="border-t-2 border-jb-ink pt-[18px]" aria-labelledby="customize-title">
+          <section className="pt-1" aria-labelledby="customize-title">
             <h2 id="customize-title" className="mb-1.5 text-[30px] leading-tight font-medium tracking-[-0.035em]">Customize</h2>
 
             <Group legend="Capacity">
@@ -369,7 +357,7 @@ export default function Home() {
                 options={STICKER_CAPACITIES.map((capacity) => [String(capacity), String(capacity)])}
                 onChange={(value) => { setStickerCapacity(Number(value) as StickerCapacity); setStatus(''); }}
               />
-              <p className="text-xs leading-[1.55] text-jb-muted">Number of stickers. The inside is 46 mm across.</p>
+              <p className="text-xs leading-[1.55] text-tool-muted">Number of stickers. The inside is 46 mm across.</p>
             </Group>
 
             <Group legend="Surface">
@@ -417,7 +405,7 @@ export default function Home() {
 
             <Group legend="Lid artwork">
               <div className="grid grid-cols-2 gap-2">
-                <label className={`${outlineButton} cursor-pointer focus-within:outline-3 focus-within:outline-offset-3 focus-within:outline-jb-focus`}>
+                <label className={`${outlineButton} cursor-pointer focus-within:outline-3 focus-within:outline-offset-3 focus-within:outline-tool-focus`}>
                   <Upload className="size-4" /> {logoSvg ? 'Replace SVG' : 'Upload SVG'}
                   <input type="file" accept=".svg,image/svg+xml" className="sr-only" onChange={(event) => uploadLogo(event.currentTarget.files?.[0])} />
                 </label>
@@ -427,11 +415,11 @@ export default function Home() {
               </div>
               {logoSvg && (
                 <>
-                  <div className="flex items-center justify-between gap-2 bg-jb-surface py-1.5 pr-1.5 pl-3 text-sm font-medium">
+                  <div className="flex items-center justify-between gap-2 rounded-[var(--tool-radius)] bg-tool-surface py-1.5 pr-1.5 pl-3 text-sm font-medium">
                     <span className="truncate">{logoName ?? 'SVG logo'}</span>
-                    <button type="button" onClick={removeLogo} className="grid size-10 shrink-0 place-items-center border border-transparent transition hover:border-jb-line hover:bg-jb-paper" aria-label="Remove SVG logo"><X className="size-5" strokeWidth={1.5} /></button>
+                    <button type="button" onClick={removeLogo} className="grid size-10 shrink-0 place-items-center rounded-[var(--tool-radius)] border border-transparent transition hover:border-tool-line hover:bg-tool-bg" aria-label="Remove SVG logo"><X className="size-5" strokeWidth={1.5} /></button>
                   </div>
-                  <p className="text-xs leading-[1.55] text-jb-muted">Select the artwork in the assembled preview to show its frame. Drag inside to move it, use a corner to scale, the round handle to rotate, and Delete or Backspace to remove it.</p>
+                  <p className="text-xs leading-[1.55] text-tool-muted">Select the artwork in the assembled preview to show its frame. Drag inside to move it, use a corner to scale, the round handle to rotate, and Delete or Backspace to remove it.</p>
                 </>
               )}
             </Group>
@@ -452,24 +440,24 @@ export default function Home() {
               disabled={isExporting}
               aria-busy={isExporting}
               onClick={() => void downloadStl()}
-              className="mt-6 flex min-h-14 w-full items-center justify-between border border-[#8f953d] bg-jb-citron px-[18px] py-3.5 text-base font-semibold text-[#24251f] transition hover:bg-[#d5db50] disabled:cursor-not-allowed disabled:opacity-55"
+              className="mt-6 flex min-h-14 w-full rounded-[var(--tool-radius)] items-center justify-between border border-tool-accent-line bg-tool-accent px-[18px] py-3.5 text-base font-semibold text-tool-accent-fg transition tool-accent-action disabled:cursor-not-allowed disabled:opacity-55"
             >
               {isExporting ? 'Preparing STL…' : 'Download STL'}
               {isExporting ? <LoaderCircle className="size-5 animate-spin" strokeWidth={1.5} /> : <Download className="size-5" strokeWidth={1.5} />}
             </button>
-            <output aria-live="polite" className="mt-2.5 block min-h-[1.6em] text-[13px] leading-[1.55] text-jb-muted">{status}</output>
+            <output aria-live="polite" className="mt-2.5 block min-h-[1.6em] text-[13px] leading-[1.55] text-tool-muted">{status}</output>
           </section>
 
-          <section className="flex h-[460px] flex-col border-t-2 border-jb-ink bg-jb-stage text-[#f3f3e9] max-md:order-first md:sticky md:top-5 md:h-[min(78vh,760px)] md:min-h-[600px]" aria-labelledby="preview-title">
-            <div className="flex items-center justify-between gap-3 border-b border-[#3c3e33] py-3 pr-3.5 pl-5">
+          <section className="flex h-[460px] flex-col overflow-hidden rounded-[var(--tool-radius)] bg-tool-stage text-tool-stage-fg max-md:order-first md:sticky md:top-5 md:h-[min(78vh,760px)] md:min-h-[600px]" aria-labelledby="preview-title">
+            <div className="flex items-center justify-between gap-3 border-b border-tool-stage-line py-3 pr-3.5 pl-5">
               <h2 id="preview-title" className="text-lg font-semibold tracking-[-0.02em]">Preview</h2>
               <div className="flex items-center gap-2">
                 {part === 'both' && (
-                  <button type="button" aria-pressed={assembled} onClick={() => setAssembled((value) => !value)} className={`inline-flex min-h-10 items-center gap-2 border px-3.5 text-[13px] font-medium transition focus-visible:outline-[#e8ed62] ${assembled ? 'border-[#e8ed62] text-[#e8ed62]' : 'border-[#515446] hover:border-[#babbac]'}`}>
+                  <button type="button" aria-pressed={assembled} onClick={() => setAssembled((value) => !value)} className={`inline-flex min-h-10 items-center gap-2 rounded-[var(--tool-radius)] border px-3.5 text-[13px] font-medium transition focus-visible:outline-tool-stage-accent ${assembled ? 'border-tool-stage-accent text-tool-stage-accent' : 'border-tool-stage-line hover:border-tool-stage-fg'}`}>
                     <Layers3 className="size-4" strokeWidth={1.5} /> {assembled ? 'Take apart' : 'Assemble'}
                   </button>
                 )}
-                <button type="button" onClick={() => setResetToken((value) => value + 1)} aria-label="Reset 3D view" className="grid size-10 place-items-center border border-[#515446] transition hover:border-[#babbac] focus-visible:outline-[#e8ed62]">
+                <button type="button" onClick={() => setResetToken((value) => value + 1)} aria-label="Reset 3D view" className="grid size-10 place-items-center rounded-[var(--tool-radius)] border border-tool-stage-line transition hover:border-tool-stage-fg focus-visible:outline-tool-stage-accent">
                   <RotateCcw className="size-[18px]" strokeWidth={1.5} />
                 </button>
               </div>
@@ -496,48 +484,43 @@ export default function Home() {
           </section>
         </div>
 
-        <section className="my-20 border-t border-jb-line pt-[30px]">
+        <section className="my-20 border-t border-tool-line pt-[30px]">
           <h2 className="mb-[26px] text-[clamp(30px,3.2vw,42px)] leading-tight font-medium tracking-[-0.035em]">Printing notes.</h2>
           <div className="grid gap-[18px] text-sm leading-[1.65] md:grid-cols-3 md:gap-9">
             <p className="max-w-[46ch]">The download lays the body and lid out side by side, ready to print. The lid plug sits 4.4 mm into the body, and each capacity already leaves room for it.</p>
             <p className="max-w-[46ch]">If your printer runs tight or loose, nudge the fit tolerance a tenth of a millimetre at a time. Negative tightens the lid, positive loosens it.</p>
             <p className="max-w-[46ch]">With artwork on the lid, you get a second STL: a 0.2 mm modifier aligned to the lid. Import both together and assign the modifier a second filament.</p>
           </div>
-          <p className="mt-[30px] text-xs text-jb-muted">Logos come from the <a href="https://github.com/rstudio/hex-stickers" className="underline underline-offset-[0.25em]">rstudio/hex-stickers</a> collection. The source for this tool is on <a href="https://github.com/blairj09/hex-holder" className="underline underline-offset-[0.25em]">GitHub</a>.</p>
+          <p className="mt-[30px] text-xs text-tool-muted">Logos come from the <a href="https://github.com/rstudio/hex-stickers" className="underline underline-offset-[0.25em]">rstudio/hex-stickers</a> collection. The source for this tool is on <a href="https://github.com/blairj09/hex-holder" className="underline underline-offset-[0.25em]">GitHub</a>.</p>
         </section>
       </div>
 
-      <footer className="mx-auto flex w-[min(1280px,90%)] flex-col items-start justify-between gap-3 border-t border-jb-line py-8 text-xs sm:flex-row sm:items-center">
-        <p>James Blair © 2026 <span className="ml-3 text-jb-muted">Based in Utah. Curious everywhere.</span></p>
-        <nav aria-label="Social links" className="flex gap-5"><a href="https://www.linkedin.com/in/blairjm" className="hover:underline">LinkedIn</a><a href="https://github.com/blairj09" className="hover:underline">GitHub</a><a href="https://www.strava.com/athletes/114569653" className="hover:underline">Strava</a><a href="mailto:james@jamesblair.me" className="hover:underline">Email</a></nav>
-      </footer>
-
       <Dialog open={catalogOpen} onOpenChange={setCatalogOpen}>
-        <DialogContent className="h-[min(720px,calc(100vh-2rem))] min-h-0 max-w-[calc(100%-2rem)] grid-rows-[auto_auto_minmax(0,1fr)] gap-3.5 overflow-hidden rounded-none border border-jb-ink bg-jb-paper p-[22px] ring-0 sm:max-w-[820px]" aria-describedby="hex-logo-catalog-description">
+        <DialogContent className="h-[min(720px,calc(100vh-2rem))] min-h-0 max-w-[calc(100%-2rem)] grid-rows-[auto_auto_minmax(0,1fr)] gap-3.5 overflow-hidden border border-tool-fg bg-tool-bg p-[22px] ring-0 sm:max-w-[820px]" aria-describedby="hex-logo-catalog-description">
           <DialogHeader className="pr-10">
             <DialogTitle className="text-[28px] leading-tight font-medium tracking-[-0.035em]">Browse hex logos</DialogTitle>
-            <DialogDescription id="hex-logo-catalog-description" className="text-[13px] text-jb-muted">Pick a logo from the rstudio/hex-stickers collection. Its badge background is removed for the lid.</DialogDescription>
+            <DialogDescription id="hex-logo-catalog-description" className="text-[13px] text-tool-muted">Pick a logo from the rstudio/hex-stickers collection. Its badge background is removed for the lid.</DialogDescription>
           </DialogHeader>
-          <Input value={catalogQuery} onChange={(event) => setCatalogQuery(event.currentTarget.value)} placeholder="Search logos" aria-label="Search hex logo collection" className="h-11 rounded-none border-jb-line bg-jb-card px-3 text-sm" />
+          <Input value={catalogQuery} onChange={(event) => setCatalogQuery(event.currentTarget.value)} placeholder="Search logos" aria-label="Search hex logo collection" className="h-11 border-tool-line bg-tool-card px-3 text-sm" />
           <div className="min-h-0 overflow-y-auto overscroll-contain [scrollbar-gutter:stable]">
             {catalogState === 'loading' || catalogState === 'idle' ? (
-              <div className="grid min-h-48 place-items-center text-sm text-jb-muted"><LoaderCircle className="size-5 animate-spin" aria-label="Loading logos" /></div>
+              <div className="grid min-h-48 place-items-center text-sm text-tool-muted"><LoaderCircle className="size-5 animate-spin" aria-label="Loading logos" /></div>
             ) : catalogState === 'error' ? (
-              <div className="grid min-h-48 place-items-center gap-3 text-center text-sm text-jb-muted">
+              <div className="grid min-h-48 place-items-center gap-3 text-center text-sm text-tool-muted">
                 <span>The collection could not be loaded.</span>
                 <button type="button" onClick={() => void loadCatalog(true)} className={outlineButton}>Try again</button>
               </div>
             ) : visibleCatalogLogos.length ? (
               <div className="grid grid-cols-[repeat(auto-fill,minmax(140px,1fr))] gap-2.5">
                 {visibleCatalogLogos.map((logo) => (
-                  <button key={logo.name} type="button" onClick={() => void chooseCatalogLogo(logo)} className="block overflow-hidden border border-jb-line bg-jb-card text-left transition hover:border-jb-ink">
-                    <span className="grid aspect-square place-items-center bg-[#f3f3ec] p-2.5">{/* oxlint-disable-next-line next/no-img-element -- remote public SVG thumbnails must keep their original view boxes. */}<img src={logo.url} alt="" loading="lazy" decoding="async" className="size-full object-contain" /></span>
-                    <span className="block truncate border-t border-jb-line px-2.5 py-[7px] text-xs font-medium">{logo.name.replace(/\.svg$/i, '')}</span>
+                  <button key={logo.name} type="button" onClick={() => void chooseCatalogLogo(logo)} className="block overflow-hidden rounded-[var(--tool-radius)] border border-tool-line bg-tool-card text-left transition hover:border-tool-fg">
+                    <span className="grid aspect-square place-items-center bg-white p-2.5">{/* oxlint-disable-next-line next/no-img-element -- remote public SVG thumbnails must keep their original view boxes. */}<img src={logo.url} alt="" loading="lazy" decoding="async" className="size-full object-contain" /></span>
+                    <span className="block truncate border-t border-tool-line px-2.5 py-[7px] text-xs font-medium">{logo.name.replace(/\.svg$/i, '')}</span>
                   </button>
                 ))}
               </div>
             ) : (
-              <div className="grid min-h-48 place-items-center text-sm text-jb-muted">No matching logos.</div>
+              <div className="grid min-h-48 place-items-center text-sm text-tool-muted">No matching logos.</div>
             )}
           </div>
         </DialogContent>
@@ -546,12 +529,12 @@ export default function Home() {
   );
 }
 
-const outlineButton = 'inline-flex min-h-11 items-center justify-center gap-2 border border-jb-ink bg-transparent px-3.5 py-2.5 text-sm font-medium transition hover:bg-jb-surface';
+const outlineButton = 'rounded-[var(--tool-radius)] inline-flex min-h-11 items-center justify-center gap-2 border border-tool-fg bg-transparent px-3.5 py-2.5 text-sm font-medium transition hover:bg-tool-surface';
 
 function Group({ legend, children }: { legend: string; children: React.ReactNode }) {
   return (
-    <fieldset className="grid min-w-0 gap-3.5 border-b border-jb-line py-5">
-      <legend className="float-left mb-3.5 w-full text-xs font-semibold tracking-[0.08em] text-jb-muted uppercase">{legend}</legend>
+    <fieldset className="grid min-w-0 gap-3.5 border-b border-tool-line py-5">
+      <legend className="float-left mb-3.5 w-full text-xs font-semibold tracking-[0.08em] text-tool-muted uppercase">{legend}</legend>
       <div className="clear-both grid gap-3.5">{children}</div>
     </fieldset>
   );
@@ -563,32 +546,32 @@ function DimensionControl({ label, detail, value, min, max, step, unit = 'mm', d
   return (
     <div className={disabled ? 'opacity-45' : ''}>
       <div className="mb-2.5 flex items-center justify-between gap-3">
-        <div className="min-w-0"><Label htmlFor={id} className="text-sm font-semibold">{label}</Label>{detail && <p className="mt-0.5 text-xs text-jb-muted">{detail}</p>}</div>
+        <div className="min-w-0"><Label htmlFor={id} className="text-sm font-semibold">{label}</Label>{detail && <p className="mt-0.5 text-xs text-tool-muted">{detail}</p>}</div>
         <div className="relative w-[104px] shrink-0">
-          <Input id={id} type="number" inputMode="decimal" value={displayPrecision === undefined ? value : value.toFixed(displayPrecision)} min={min} max={max} step={step} disabled={disabled} onChange={(event) => { const next = event.currentTarget.valueAsNumber; if (Number.isFinite(next)) onChange(clamp(next, min, max)); }} onBlur={(event) => { event.currentTarget.value = displayPrecision === undefined ? String(value) : value.toFixed(displayPrecision); }} className="h-[38px] rounded-none border-jb-line bg-jb-card pr-[38px] text-right text-sm tabular-nums" />
-          <span className="pointer-events-none absolute top-1/2 right-2.5 -translate-y-1/2 text-xs text-jb-muted">{unit}</span>
+          <Input id={id} type="number" inputMode="decimal" value={displayPrecision === undefined ? value : value.toFixed(displayPrecision)} min={min} max={max} step={step} disabled={disabled} onChange={(event) => { const next = event.currentTarget.valueAsNumber; if (Number.isFinite(next)) onChange(clamp(next, min, max)); }} onBlur={(event) => { event.currentTarget.value = displayPrecision === undefined ? String(value) : value.toFixed(displayPrecision); }} className="h-[38px] border-tool-line bg-tool-card pr-[38px] text-right text-sm tabular-nums" />
+          <span className="pointer-events-none absolute top-1/2 right-2.5 -translate-y-1/2 text-xs text-tool-muted">{unit}</span>
         </div>
       </div>
       <Slider value={[value]} min={min} max={max} step={step} disabled={disabled} onValueChange={(values) => { const next = typeof values === 'number' ? values : values[0]; if (Number.isFinite(next)) onChange(next); }} className="py-2" />
-      {rangeLabels && <div className="mt-0.5 flex justify-between text-xs text-jb-muted"><span>{rangeLabels[0]}</span><span>{rangeLabels[1]}</span></div>}
+      {rangeLabels && <div className="mt-0.5 flex justify-between text-xs text-tool-muted"><span>{rangeLabels[0]}</span><span>{rangeLabels[1]}</span></div>}
     </div>
   );
 }
 
 function ToggleRow({ id, label, description, checked, onCheckedChange }: { id: string; label: string; description?: string; checked: boolean; onCheckedChange: (value: boolean) => void }) {
-  return <div className="flex min-h-11 items-center justify-between gap-4"><div><Label htmlFor={id} className="cursor-pointer text-sm font-semibold">{label}</Label>{description && <p className="mt-0.5 text-xs leading-[1.55] text-jb-muted">{description}</p>}</div><Switch id={id} checked={checked} onCheckedChange={onCheckedChange} /></div>;
+  return <div className="flex min-h-11 items-center justify-between gap-4"><div><Label htmlFor={id} className="cursor-pointer text-sm font-semibold">{label}</Label>{description && <p className="mt-0.5 text-xs leading-[1.55] text-tool-muted">{description}</p>}</div><Switch id={id} checked={checked} onCheckedChange={onCheckedChange} /></div>;
 }
 
 function ChoiceGroup({ label, hideLabel = false, detail, value, options, onChange, disabled = false, columns = 2, firstFullWidth = false }: { label: string; hideLabel?: boolean; detail?: string; value: string; options: Array<[string, string]>; onChange: (value: string) => void; disabled?: boolean; columns?: 2 | 4; firstFullWidth?: boolean }) {
   const name = label.toLowerCase().replaceAll(' ', '-');
   return (
     <div role="radiogroup" aria-label={label} className={disabled ? 'opacity-45' : ''}>
-      {!hideLabel && <div className="mb-2"><p className="text-sm font-semibold">{label}</p>{detail && <p className="mt-0.5 text-xs text-jb-muted">{detail}</p>}</div>}
+      {!hideLabel && <div className="mb-2"><p className="text-sm font-semibold">{label}</p>{detail && <p className="mt-0.5 text-xs text-tool-muted">{detail}</p>}</div>}
       <div className={`grid gap-2 ${columns === 4 ? 'grid-cols-4' : 'grid-cols-2'}`}>
         {options.map(([option, text], index) => (
           <label key={option} className={`relative ${firstFullWidth && index === 0 ? 'col-span-2' : ''}`}>
             <input type="radio" name={name} value={option} checked={value === option} disabled={disabled} onChange={() => onChange(option)} className="peer sr-only" />
-            <span className={`flex min-h-11 cursor-pointer items-center justify-center border px-2.5 py-2 text-center text-sm transition peer-focus-visible:outline-3 peer-focus-visible:outline-offset-3 peer-focus-visible:outline-jb-focus peer-disabled:cursor-not-allowed ${value === option ? 'border-[#8f953d] bg-jb-citron font-semibold text-[#24251f]' : 'border-jb-line bg-jb-card font-medium hover:border-jb-ink'}`}>{text}</span>
+            <span className={`rounded-[var(--tool-radius)] flex min-h-11 cursor-pointer items-center justify-center border px-2.5 py-2 text-center text-sm transition peer-focus-visible:outline-3 peer-focus-visible:outline-offset-3 peer-focus-visible:outline-tool-focus peer-disabled:cursor-not-allowed ${value === option ? 'border-tool-accent-line bg-tool-accent font-semibold text-tool-accent-fg' : 'border-tool-line bg-tool-card font-medium hover:border-tool-fg'}`}>{text}</span>
           </label>
         ))}
       </div>
