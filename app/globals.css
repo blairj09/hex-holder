@@ -4,8 +4,8 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  --color-background: var(--ui-background);
+  --color-foreground: var(--ui-foreground);
   --font-sans: var(--tool-font);
   --font-mono: var(--font-geist-mono);
   /* Theme contract: every color the tool uses comes from a --tool-* variable. */
@@ -37,29 +37,29 @@
   --color-chart-3: var(--chart-3);
   --color-chart-2: var(--chart-2);
   --color-chart-1: var(--chart-1);
-  --color-ring: var(--ring);
-  --color-input: var(--input);
-  --color-border: var(--border);
-  --color-destructive: var(--destructive);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-accent: var(--accent);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-muted: var(--muted);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-secondary: var(--secondary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-primary: var(--primary);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-popover: var(--popover);
-  --color-card-foreground: var(--card-foreground);
-  --color-card: var(--card);
-  --radius-sm: calc(var(--radius) * 0.6);
-  --radius-md: calc(var(--radius) * 0.8);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) * 1.4);
-  --radius-2xl: calc(var(--radius) * 1.8);
-  --radius-3xl: calc(var(--radius) * 2.2);
-  --radius-4xl: calc(var(--radius) * 2.6);
+  --color-ring: var(--ui-ring);
+  --color-input: var(--ui-input);
+  --color-border: var(--ui-border);
+  --color-destructive: var(--ui-destructive);
+  --color-accent-foreground: var(--ui-accent-foreground);
+  --color-accent: var(--ui-accent);
+  --color-muted-foreground: var(--ui-muted-foreground);
+  --color-muted: var(--ui-muted);
+  --color-secondary-foreground: var(--ui-secondary-foreground);
+  --color-secondary: var(--ui-secondary);
+  --color-primary-foreground: var(--ui-primary-foreground);
+  --color-primary: var(--ui-primary);
+  --color-popover-foreground: var(--ui-popover-foreground);
+  --color-popover: var(--ui-popover);
+  --color-card-foreground: var(--ui-card-foreground);
+  --color-card: var(--ui-card);
+  --radius-sm: calc(var(--ui-radius) * 0.6);
+  --radius-md: calc(var(--ui-radius) * 0.8);
+  --radius-lg: var(--ui-radius);
+  --radius-xl: calc(var(--ui-radius) * 1.4);
+  --radius-2xl: calc(var(--ui-radius) * 1.8);
+  --radius-3xl: calc(var(--ui-radius) * 2.2);
+  --radius-4xl: calc(var(--ui-radius) * 2.6);
 }
 
 body {
@@ -111,27 +111,29 @@ body {
   }
 }
 
-/* shadcn/ui tokens follow the contract so its components match. */
+/* shadcn/ui tokens follow the contract so its components match. They carry a
+   --ui- prefix so they never collide with names a host brand sheet defines on
+   :root (jamesblair.me sets --muted, --accent, --card, --surface, --focus). */
 :root {
-  --background: var(--tool-bg);
-  --foreground: var(--tool-fg);
-  --card: var(--tool-card);
-  --card-foreground: var(--tool-fg);
-  --popover: var(--tool-bg);
-  --popover-foreground: var(--tool-fg);
-  --primary: var(--tool-fg);
-  --primary-foreground: var(--tool-bg);
-  --secondary: var(--tool-surface);
-  --secondary-foreground: var(--tool-fg);
-  --muted: var(--tool-surface);
-  --muted-foreground: var(--tool-muted);
-  --accent: var(--tool-surface);
-  --accent-foreground: var(--tool-fg);
-  --destructive: var(--tool-danger, #cf222e);
-  --border: var(--tool-line);
-  --input: var(--tool-field-line, var(--tool-line));
-  --ring: var(--tool-focus);
-  --radius: var(--tool-radius);
+  --ui-background: var(--tool-bg);
+  --ui-foreground: var(--tool-fg);
+  --ui-card: var(--tool-card);
+  --ui-card-foreground: var(--tool-fg);
+  --ui-popover: var(--tool-bg);
+  --ui-popover-foreground: var(--tool-fg);
+  --ui-primary: var(--tool-fg);
+  --ui-primary-foreground: var(--tool-bg);
+  --ui-secondary: var(--tool-surface);
+  --ui-secondary-foreground: var(--tool-fg);
+  --ui-muted: var(--tool-surface);
+  --ui-muted-foreground: var(--tool-muted);
+  --ui-accent: var(--tool-surface);
+  --ui-accent-foreground: var(--tool-fg);
+  --ui-destructive: var(--tool-danger, #cf222e);
+  --ui-border: var(--tool-line);
+  --ui-input: var(--tool-field-line, var(--tool-line));
+  --ui-ring: var(--tool-focus);
+  --ui-radius: var(--tool-radius);
 }
 
 @layer base {
