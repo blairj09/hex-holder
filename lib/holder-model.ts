@@ -533,7 +533,7 @@ function standardMaterial(color: string) {
 function addEdges(mesh: THREE.Mesh, opacity = 0.18) {
   const edges = new THREE.LineSegments(
     new THREE.EdgesGeometry(mesh.geometry, 24),
-    new THREE.LineBasicMaterial({ color: '#d8e1de', transparent: true, opacity }),
+    new THREE.LineBasicMaterial({ color: '#dcdcd2', transparent: true, opacity }),
   );
   mesh.add(edges);
 }
@@ -543,7 +543,7 @@ function makeBody(config: HolderConfig, preview: boolean) {
   group.name = 'holder-body';
   const engraved = config.texture && !config.embossed;
   const fingerNotch = config.fingerNotch ?? true;
-  const core = new THREE.Mesh(createBodyCoreGeometry(config.depth, engraved, fingerNotch), standardMaterial('#f3f6f4'));
+  const core = new THREE.Mesh(createBodyCoreGeometry(config.depth, engraved, fingerNotch), standardMaterial('#f6f6f0'));
   core.name = 'body-core';
   core.castShadow = true;
   core.receiveShadow = true;
@@ -558,14 +558,14 @@ function makeBody(config: HolderConfig, preview: boolean) {
       const maximumY = fingerNotch && isNotchedSide ? fingerNotchStart(config.depth) : Infinity;
       const feature = new THREE.Mesh(
         createTextureGeometry(config.depth, config.cellWidth, config.embossed, side, maximumY),
-        standardMaterial(config.embossed ? '#ffffff' : '#e7eeea'),
+        standardMaterial(config.embossed ? '#ffffff' : '#ecece4'),
       );
       feature.name = config.embossed ? 'raised-honeycomb' : 'engraved-honeycomb-ridges';
       feature.castShadow = true;
       group.add(feature);
 
       if (fingerNotch && !config.embossed && isNotchedSide) {
-        const skin = new THREE.Mesh(createFingerNotchSideSkinGeometry(config.depth, side), standardMaterial('#e7eeea'));
+        const skin = new THREE.Mesh(createFingerNotchSideSkinGeometry(config.depth, side), standardMaterial('#ecece4'));
         skin.name = 'finger-notch-sidewall';
         skin.castShadow = true;
         group.add(skin);
@@ -575,7 +575,7 @@ function makeBody(config: HolderConfig, preview: boolean) {
         const outlines = new THREE.LineSegments(
           createTextureOutlineGeometry(config.depth, config.cellWidth, config.embossed, side, maximumY),
           new THREE.LineBasicMaterial({
-            color: config.embossed ? '#7e9189' : '#657d73',
+            color: config.embossed ? '#8a8c7c' : '#6b6d5f',
             transparent: true,
             opacity: config.embossed ? 0.68 : 0.82,
           }),
@@ -893,7 +893,7 @@ function makeLid(config: HolderConfig, preview: boolean) {
   const bead = WALL * (0.3 / 1.5);
   const beadCenter = 0.55 * straightHeight;
   const beadHalf = plugHeight * (1.4 / 6) / 2;
-  const material = standardMaterial('#f7f8f7');
+  const material = standardMaterial('#f8f8f3');
 
   const flange = new THREE.Mesh(createHexLoftGeometry([
     { y: 0, flatToFlat: OUTER_WIDTH - BUILD_PLATE_CHAMFER * 2 },

@@ -1,10 +1,9 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { Download, Hexagon, Images, Layers3, LoaderCircle, RotateCcw, Upload, X } from 'lucide-react';
+import { Download, Images, Layers3, LoaderCircle, RotateCcw, Upload, X } from 'lucide-react';
 
 import { LiveModelViewer } from '@/components/live-model-viewer';
-import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Slider } from '@/components/ui/slider';
@@ -338,41 +337,53 @@ export default function Home() {
   const visibleCatalogLogos = catalogLogos.filter((logo) => logo.name.toLowerCase().includes(catalogQuery.trim().toLowerCase()));
 
   return (
-    <main className="min-h-screen bg-[#f1f5f6] text-[#102a33]">
-      <header className="border-b border-[#d7e1e3] bg-white px-5 py-3 sm:px-7">
-        <div className="mx-auto flex max-w-6xl items-center gap-3">
-          <div className="flex items-center gap-3">
-            <span className="grid size-9 place-items-center rounded-[10px] bg-[#063d4a] text-[#e7ffb1]">
-              <Hexagon className="size-5" strokeWidth={2.25} />
-            </span>
-            <h1 className="text-[15px] font-semibold tracking-tight">Hex Holder</h1>
-          </div>
-        </div>
+    <main className="min-h-screen bg-jb-paper text-jb-ink">
+      <header className="mx-auto flex w-[min(1280px,90%)] items-center justify-between gap-6 py-6">
+        <a href="https://jamesblair.me/" className="text-[28px] leading-tight font-bold tracking-[-0.035em] whitespace-nowrap hover:no-underline">James Blair.</a>
+        <nav aria-label="Main navigation" className="flex items-center gap-6 text-[13px] font-medium">
+          <a href="https://jamesblair.me/projects/" className="inline-flex min-h-11 items-center underline decoration-2 underline-offset-[0.25em]">Projects</a>
+          <a href="https://jamesblair.me/talks/" className="hidden min-h-11 items-center hover:underline sm:inline-flex">Talks</a>
+          <a href="https://jamesblair.me/stat-121/" className="hidden min-h-11 items-center hover:underline sm:inline-flex">Teaching</a>
+        </nav>
       </header>
 
-      <section className="mx-auto grid max-w-6xl gap-4 px-4 py-4 md:grid-cols-[300px_minmax(0,1fr)] lg:grid-cols-[320px_minmax(0,1fr)] lg:px-6 lg:py-6">
-        <section className="rounded-2xl border border-[#d7e1e3] bg-white p-5 shadow-[0_8px_28px_rgba(35,74,85,0.06)]">
-          <h2 className="mb-5 text-lg font-semibold tracking-tight">Customize</h2>
+      <div className="mx-auto w-[min(1280px,90%)]">
+        <section className="-mx-[1.5%] mt-2 mb-9 bg-jb-citron px-[5%] pt-9 pb-8 text-[#24251f]">
+          <p className="mb-[18px] text-xs font-medium"><a href="https://jamesblair.me/projects/" className="underline underline-offset-[0.25em]">Projects</a> / Tool</p>
+          <h1 className="text-[clamp(40px,5.2vw,72px)] leading-[1.02] font-semibold tracking-[-0.04em]">
+            Hex Sticker Holder.<br /><span className="text-jb-citron-ink">Print your stack.</span>
+          </h1>
+          <p className="mt-[22px] max-w-[560px] text-[15px] leading-[1.7]">Pick how many stickers you want to keep, choose a finish, add artwork to the lid if you like, and download an STL that’s ready for your slicer.</p>
+        </section>
 
-          <div className="space-y-5">
-            <ChoiceGroup
-              label="Capacity"
-              value={String(stickerCapacity)}
-              options={STICKER_CAPACITIES.map((capacity) => [String(capacity), `${capacity} stickers`])}
-              onChange={(value) => { setStickerCapacity(Number(value) as StickerCapacity); setStatus(''); }}
-            />
-            <fieldset className="space-y-4 border-t border-[#e2e9eb] pt-4">
-              <legend className="text-xs font-semibold uppercase tracking-[0.12em] text-[#648087]">Surface</legend>
-              <ToggleRow id="honeycomb-texture" label="Honeycomb Pattern" checked={texture} onCheckedChange={toggleTexture} />
+        <div className="grid items-start gap-7 md:grid-cols-[minmax(290px,340px)_minmax(0,1fr)]">
+          <section className="border-t-2 border-jb-ink pt-[18px]" aria-labelledby="customize-title">
+            <h2 id="customize-title" className="mb-1.5 text-[30px] leading-tight font-medium tracking-[-0.035em]">Customize</h2>
+
+            <Group legend="Capacity">
+              <ChoiceGroup
+                label="Capacity"
+                hideLabel
+                columns={4}
+                value={String(stickerCapacity)}
+                options={STICKER_CAPACITIES.map((capacity) => [String(capacity), String(capacity)])}
+                onChange={(value) => { setStickerCapacity(Number(value) as StickerCapacity); setStatus(''); }}
+              />
+              <p className="text-xs leading-[1.55] text-jb-muted">Number of stickers. The inside is 46 mm across.</p>
+            </Group>
+
+            <Group legend="Surface">
+              <ToggleRow id="honeycomb-texture" label="Honeycomb pattern" checked={texture} onCheckedChange={toggleTexture} />
               {texture && (
                 <>
                   <DimensionControl
-                  label="Honeycomb size"
-                  value={cellWidth}
-                  min={1.8}
-                  max={8}
-                  step={0.1}
-                  onChange={(value) => { setCellWidth(value); setStatus(''); }}
+                    label="Honeycomb size"
+                    value={cellWidth}
+                    min={1.8}
+                    max={8}
+                    step={0.1}
+                    displayPrecision={1}
+                    onChange={(value) => { setCellWidth(value); setStatus(''); }}
                   />
                   <ChoiceGroup
                     label="Style"
@@ -382,10 +393,9 @@ export default function Home() {
                   />
                 </>
               )}
-            </fieldset>
+            </Group>
 
-            <fieldset className="space-y-4 border-t border-[#e2e9eb] pt-4">
-              <legend className="text-xs font-semibold uppercase tracking-[0.12em] text-[#648087]">Lid fit</legend>
+            <Group legend="Lid fit">
               <DimensionControl
                 label="Fit tolerance"
                 value={lidTolerance}
@@ -399,124 +409,135 @@ export default function Home() {
               <ToggleRow
                 id="finger-notch"
                 label="Lid notch"
-                description="Adds matching half-hex openings on opposite walls to expose the lid edge."
+                description="Half-hex openings on opposite walls expose the lid edge so it’s easy to lift."
                 checked={fingerNotch}
                 onCheckedChange={(enabled) => { setFingerNotch(enabled); setStatus(''); }}
               />
-            </fieldset>
+            </Group>
 
-            <fieldset className="space-y-4 border-t border-[#e2e9eb] pt-4">
-              <legend className="text-xs font-semibold uppercase tracking-[0.12em] text-[#648087]">Lid artwork</legend>
+            <Group legend="Lid artwork">
               <div className="grid grid-cols-2 gap-2">
-                <label className="flex h-10 cursor-pointer items-center justify-center gap-2 rounded-lg border border-dashed border-[#9bb4b9] px-3 text-sm font-medium text-[#315964] transition hover:border-[#0c697a] hover:bg-[#f2fbfa]">
+                <label className={`${outlineButton} cursor-pointer focus-within:outline-3 focus-within:outline-offset-3 focus-within:outline-jb-focus`}>
                   <Upload className="size-4" /> {logoSvg ? 'Replace SVG' : 'Upload SVG'}
                   <input type="file" accept=".svg,image/svg+xml" className="sr-only" onChange={(event) => uploadLogo(event.currentTarget.files?.[0])} />
                 </label>
-                <button type="button" onClick={openCatalog} className="flex h-10 items-center justify-center gap-2 rounded-lg border border-[#9bb4b9] px-3 text-sm font-medium text-[#315964] transition hover:border-[#0c697a] hover:bg-[#f2fbfa]">
+                <button type="button" onClick={openCatalog} className={outlineButton}>
                   <Images className="size-4" /> Browse logos
                 </button>
               </div>
               {logoSvg && (
                 <>
-                  <div className="flex items-center justify-between rounded-lg bg-[#f1f6f5] px-3 py-2 text-sm font-medium text-[#315964]">
-                    <span className="truncate pr-2">{logoName ?? 'SVG logo'}</span>
-                    <button type="button" onClick={removeLogo} className="grid size-7 place-items-center rounded-md text-[#52717a] transition hover:bg-white hover:text-[#102a33]" aria-label="Remove SVG logo"><X className="size-4" /></button>
+                  <div className="flex items-center justify-between gap-2 bg-jb-surface py-1.5 pr-1.5 pl-3 text-sm font-medium">
+                    <span className="truncate">{logoName ?? 'SVG logo'}</span>
+                    <button type="button" onClick={removeLogo} className="grid size-10 shrink-0 place-items-center border border-transparent transition hover:border-jb-line hover:bg-jb-paper" aria-label="Remove SVG logo"><X className="size-5" strokeWidth={1.5} /></button>
                   </div>
-                  <p className="text-xs leading-5 text-[#52717a]">Select the artwork in the assembled preview to reveal its frame. Drag inside to move, use corners to scale, the round handle to rotate, and Delete or Backspace to remove it.</p>
+                  <p className="text-xs leading-[1.55] text-jb-muted">Select the artwork in the assembled preview to show its frame. Drag inside to move it, use a corner to scale, the round handle to rotate, and Delete or Backspace to remove it.</p>
                 </>
               )}
-            </fieldset>
+            </Group>
 
-            <fieldset className="border-t border-[#e2e9eb] pt-4">
-              <legend className="text-xs font-semibold uppercase tracking-[0.12em] text-[#648087]">Export</legend>
-              <div className="mt-3 grid grid-cols-2 gap-2">
-                {([
-                  ['both', 'Body + lid'],
-                  ['body', 'Body only'],
-                  ['lid', 'Lid only'],
-                ] as Array<[HolderPart, string]>).map(([value, label], index) => (
-                  <label
-                    key={value}
-                    className={`relative ${index === 0 ? 'col-span-2' : ''}`}
-                  >
-                    <input type="radio" name="stl-contents" value={value} checked={part === value} onChange={() => choosePart(value)} className="peer sr-only" />
-                    <span className={`block cursor-pointer rounded-lg border px-3 py-2.5 text-left text-sm font-medium transition peer-focus-visible:ring-3 peer-focus-visible:ring-[#0c697a]/30 ${part === value ? 'border-[#0c697a] bg-[#dff5f0] text-[#073f4b]' : 'border-[#cbd9dd] bg-white text-[#52717a] hover:border-[#87a8af]'}`}>{label}</span>
-                  </label>
-                ))}
-              </div>
-            </fieldset>
-          </div>
+            <Group legend="Export">
+              <ChoiceGroup
+                label="STL contents"
+                hideLabel
+                firstFullWidth
+                value={part}
+                options={[['both', 'Body + lid'], ['body', 'Body only'], ['lid', 'Lid only']]}
+                onChange={(value) => choosePart(value as HolderPart)}
+              />
+            </Group>
 
-          <div className="mt-6 space-y-2">
-            <Button type="button" disabled={isExporting} onClick={() => void downloadStl()} className="h-11 w-full bg-[#063d4a] text-white hover:bg-[#0b5867] disabled:bg-[#9bb2b7]">
-              {isExporting ? <LoaderCircle className="size-4 animate-spin" /> : <Download className="size-4" />}
+            <button
+              type="button"
+              disabled={isExporting}
+              aria-busy={isExporting}
+              onClick={() => void downloadStl()}
+              className="mt-6 flex min-h-14 w-full items-center justify-between border border-[#8f953d] bg-jb-citron px-[18px] py-3.5 text-base font-semibold text-[#24251f] transition hover:bg-[#d5db50] disabled:cursor-not-allowed disabled:opacity-55"
+            >
               {isExporting ? 'Preparing STL…' : 'Download STL'}
-            </Button>
-            {status && <output aria-live="polite" className="block text-center text-xs leading-5 text-[#52717a]">{status}</output>}
-          </div>
-        </section>
+              {isExporting ? <LoaderCircle className="size-5 animate-spin" strokeWidth={1.5} /> : <Download className="size-5" strokeWidth={1.5} />}
+            </button>
+            <output aria-live="polite" className="mt-2.5 block min-h-[1.6em] text-[13px] leading-[1.55] text-jb-muted">{status}</output>
+          </section>
 
-        <section className="flex min-h-[540px] flex-col overflow-hidden rounded-2xl bg-[#063d4a] shadow-[0_10px_30px_rgba(6,61,74,0.14)] md:sticky md:top-4">
-          <div className="flex items-center justify-between gap-3 border-b border-white/12 px-5 py-3.5">
-            <h2 className="text-sm font-semibold text-white">Preview</h2>
-            <div className="flex items-center gap-2">
-              {part === 'both' && (
-                <button type="button" aria-pressed={assembled} onClick={() => setAssembled((value) => !value)} className={`inline-flex h-9 items-center gap-2 rounded-lg border px-3 text-xs font-medium transition ${assembled ? 'border-[#e7ffb1]/60 bg-[#e7ffb1]/15 text-[#e7ffb1]' : 'border-white/20 bg-white/5 text-[#dff5f0] hover:bg-white/10'}`}>
-                  <Layers3 className="size-3.5" /> {assembled ? 'Unassembled' : 'Assembled'}
+          <section className="flex h-[460px] flex-col border-t-2 border-jb-ink bg-jb-stage text-[#f3f3e9] max-md:order-first md:sticky md:top-5 md:h-[min(78vh,760px)] md:min-h-[600px]" aria-labelledby="preview-title">
+            <div className="flex items-center justify-between gap-3 border-b border-[#3c3e33] py-3 pr-3.5 pl-5">
+              <h2 id="preview-title" className="text-lg font-semibold tracking-[-0.02em]">Preview</h2>
+              <div className="flex items-center gap-2">
+                {part === 'both' && (
+                  <button type="button" aria-pressed={assembled} onClick={() => setAssembled((value) => !value)} className={`inline-flex min-h-10 items-center gap-2 border px-3.5 text-[13px] font-medium transition focus-visible:outline-[#e8ed62] ${assembled ? 'border-[#e8ed62] text-[#e8ed62]' : 'border-[#515446] hover:border-[#babbac]'}`}>
+                    <Layers3 className="size-4" strokeWidth={1.5} /> {assembled ? 'Take apart' : 'Assemble'}
+                  </button>
+                )}
+                <button type="button" onClick={() => setResetToken((value) => value + 1)} aria-label="Reset 3D view" className="grid size-10 place-items-center border border-[#515446] transition hover:border-[#babbac] focus-visible:outline-[#e8ed62]">
+                  <RotateCcw className="size-[18px]" strokeWidth={1.5} />
                 </button>
-              )}
-              <button type="button" onClick={() => setResetToken((value) => value + 1)} aria-label="Reset 3D view" className="grid size-9 place-items-center rounded-lg border border-white/20 bg-white/5 text-[#dff5f0] transition hover:bg-white/10">
-                <RotateCcw className="size-4" />
-              </button>
+              </div>
             </div>
-          </div>
 
-          <div className="h-[500px] min-h-0 md:h-auto md:flex-1">
-            <LiveModelViewer
-              {...config}
-              assembled={assembled}
-              resetToken={resetToken}
-              onLogoTransformChange={({ x, z, scale, rotation }) => {
-                setLogoX(x);
-                setLogoZ(z);
-                setLogoScale(scale);
-                setLogoRotation(rotation);
-                setStatus('');
-              }}
-              onLogoRemove={() => {
-                removeLogo();
-                setStatus('Logo removed.');
-              }}
-            />
+            <div className="min-h-0 flex-1">
+              <LiveModelViewer
+                {...config}
+                assembled={assembled}
+                resetToken={resetToken}
+                onLogoTransformChange={({ x, z, scale, rotation }) => {
+                  setLogoX(x);
+                  setLogoZ(z);
+                  setLogoScale(scale);
+                  setLogoRotation(rotation);
+                  setStatus('');
+                }}
+                onLogoRemove={() => {
+                  removeLogo();
+                  setStatus('Logo removed.');
+                }}
+              />
+            </div>
+          </section>
+        </div>
+
+        <section className="my-20 border-t border-jb-line pt-[30px]">
+          <h2 className="mb-[26px] text-[clamp(30px,3.2vw,42px)] leading-tight font-medium tracking-[-0.035em]">Printing notes.</h2>
+          <div className="grid gap-[18px] text-sm leading-[1.65] md:grid-cols-3 md:gap-9">
+            <p className="max-w-[46ch]">The download lays the body and lid out side by side, ready to print. The lid plug sits 4.4 mm into the body, and each capacity already leaves room for it.</p>
+            <p className="max-w-[46ch]">If your printer runs tight or loose, nudge the fit tolerance a tenth of a millimetre at a time. Negative tightens the lid, positive loosens it.</p>
+            <p className="max-w-[46ch]">With artwork on the lid, you get a second STL: a 0.2 mm modifier aligned to the lid. Import both together and assign the modifier a second filament.</p>
           </div>
+          <p className="mt-[30px] text-xs text-jb-muted">Logos come from the <a href="https://github.com/rstudio/hex-stickers" className="underline underline-offset-[0.25em]">rstudio/hex-stickers</a> collection. The source for this tool is on <a href="https://github.com/blairj09/hex-holder" className="underline underline-offset-[0.25em]">GitHub</a>.</p>
         </section>
-      </section>
+      </div>
+
+      <footer className="mx-auto flex w-[min(1280px,90%)] flex-col items-start justify-between gap-3 border-t border-jb-line py-8 text-xs sm:flex-row sm:items-center">
+        <p>James Blair © 2026 <span className="ml-3 text-jb-muted">Based in Utah. Curious everywhere.</span></p>
+        <nav aria-label="Social links" className="flex gap-5"><a href="https://www.linkedin.com/in/blairjm" className="hover:underline">LinkedIn</a><a href="https://github.com/blairj09" className="hover:underline">GitHub</a><a href="https://www.strava.com/athletes/114569653" className="hover:underline">Strava</a><a href="mailto:james@jamesblair.me" className="hover:underline">Email</a></nav>
+      </footer>
+
       <Dialog open={catalogOpen} onOpenChange={setCatalogOpen}>
-        <DialogContent className="h-[min(700px,calc(100vh-2rem))] min-h-0 grid-rows-[auto_auto_minmax(0,1fr)] max-w-[calc(100%-2rem)] gap-3 overflow-hidden p-5 sm:max-w-3xl" aria-describedby="hex-logo-catalog-description">
-          <DialogHeader className="pr-8">
-            <DialogTitle>Browse hex logos</DialogTitle>
-            <DialogDescription id="hex-logo-catalog-description">Select a logo from the rstudio/hex-stickers collection.</DialogDescription>
+        <DialogContent className="h-[min(720px,calc(100vh-2rem))] min-h-0 max-w-[calc(100%-2rem)] grid-rows-[auto_auto_minmax(0,1fr)] gap-3.5 overflow-hidden rounded-none border border-jb-ink bg-jb-paper p-[22px] ring-0 sm:max-w-[820px]" aria-describedby="hex-logo-catalog-description">
+          <DialogHeader className="pr-10">
+            <DialogTitle className="text-[28px] leading-tight font-medium tracking-[-0.035em]">Browse hex logos</DialogTitle>
+            <DialogDescription id="hex-logo-catalog-description" className="text-[13px] text-jb-muted">Pick a logo from the rstudio/hex-stickers collection. Its badge background is removed for the lid.</DialogDescription>
           </DialogHeader>
-          <Input value={catalogQuery} onChange={(event) => setCatalogQuery(event.currentTarget.value)} placeholder="Search logos" aria-label="Search hex logo collection" className="border-[#b9ced3]" />
-          <div className="min-h-0 overflow-y-auto overscroll-contain pr-1 [scrollbar-gutter:stable]">
+          <Input value={catalogQuery} onChange={(event) => setCatalogQuery(event.currentTarget.value)} placeholder="Search logos" aria-label="Search hex logo collection" className="h-11 rounded-none border-jb-line bg-jb-card px-3 text-sm" />
+          <div className="min-h-0 overflow-y-auto overscroll-contain [scrollbar-gutter:stable]">
             {catalogState === 'loading' || catalogState === 'idle' ? (
-              <div className="grid min-h-48 place-items-center text-sm text-[#52717a]"><LoaderCircle className="size-5 animate-spin" /></div>
+              <div className="grid min-h-48 place-items-center text-sm text-jb-muted"><LoaderCircle className="size-5 animate-spin" aria-label="Loading logos" /></div>
             ) : catalogState === 'error' ? (
-              <div className="grid min-h-48 place-items-center gap-3 text-center text-sm text-[#52717a]">
+              <div className="grid min-h-48 place-items-center gap-3 text-center text-sm text-jb-muted">
                 <span>The collection could not be loaded.</span>
-                <button type="button" onClick={() => void loadCatalog(true)} className="rounded-md border border-[#9bb4b9] px-3 py-1.5 font-medium text-[#315964]">Try again</button>
+                <button type="button" onClick={() => void loadCatalog(true)} className={outlineButton}>Try again</button>
               </div>
             ) : visibleCatalogLogos.length ? (
-              <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+              <div className="grid grid-cols-[repeat(auto-fill,minmax(140px,1fr))] gap-2.5">
                 {visibleCatalogLogos.map((logo) => (
-                  <button key={logo.name} type="button" onClick={() => void chooseCatalogLogo(logo)} className="group overflow-hidden rounded-lg border border-[#d7e1e3] bg-white text-left transition hover:border-[#0c697a] hover:bg-[#f2fbfa] focus-visible:ring-3 focus-visible:ring-[#0c697a]/30">
-                    <span className="grid aspect-square place-items-center bg-[#f4f7f7] p-2">{/* oxlint-disable-next-line next/no-img-element -- remote public SVG thumbnails must keep their original view boxes. */}<img src={logo.url} alt="" loading="lazy" decoding="async" className="size-full object-contain" /></span>
-                    <span className="block truncate px-2 py-1.5 text-xs font-medium text-[#315964]">{logo.name.replace(/\.svg$/i, '')}</span>
+                  <button key={logo.name} type="button" onClick={() => void chooseCatalogLogo(logo)} className="block overflow-hidden border border-jb-line bg-jb-card text-left transition hover:border-jb-ink">
+                    <span className="grid aspect-square place-items-center bg-[#f3f3ec] p-2.5">{/* oxlint-disable-next-line next/no-img-element -- remote public SVG thumbnails must keep their original view boxes. */}<img src={logo.url} alt="" loading="lazy" decoding="async" className="size-full object-contain" /></span>
+                    <span className="block truncate border-t border-jb-line px-2.5 py-[7px] text-xs font-medium">{logo.name.replace(/\.svg$/i, '')}</span>
                   </button>
                 ))}
               </div>
             ) : (
-              <div className="grid min-h-48 place-items-center text-sm text-[#52717a]">No matching logos.</div>
+              <div className="grid min-h-48 place-items-center text-sm text-jb-muted">No matching logos.</div>
             )}
           </div>
         </DialogContent>
@@ -525,29 +546,52 @@ export default function Home() {
   );
 }
 
+const outlineButton = 'inline-flex min-h-11 items-center justify-center gap-2 border border-jb-ink bg-transparent px-3.5 py-2.5 text-sm font-medium transition hover:bg-jb-surface';
+
+function Group({ legend, children }: { legend: string; children: React.ReactNode }) {
+  return (
+    <fieldset className="grid min-w-0 gap-3.5 border-b border-jb-line py-5">
+      <legend className="float-left mb-3.5 w-full text-xs font-semibold tracking-[0.08em] text-jb-muted uppercase">{legend}</legend>
+      <div className="clear-both grid gap-3.5">{children}</div>
+    </fieldset>
+  );
+}
+
 function DimensionControl({ label, detail, value, min, max, step, unit = 'mm', displayPrecision, rangeLabels, onChange, disabled = false }: { label: string; detail?: string; value: number; min: number; max: number; step: number; unit?: string; displayPrecision?: number; rangeLabels?: [string, string]; onChange: (value: number) => void; disabled?: boolean }) {
   const id = label.toLowerCase().replaceAll(' ', '-');
 
   return (
     <div className={disabled ? 'opacity-45' : ''}>
-      <div className="mb-3 flex items-end justify-between gap-3">
-        <div className="min-w-0"><Label htmlFor={id} className="text-sm font-semibold">{label}</Label>{detail && <p className="mt-0.5 text-xs text-[#52717a]">{detail}</p>}</div>
-        <div className="relative w-28 shrink-0">
-          <Input id={id} type="number" inputMode="decimal" value={displayPrecision === undefined ? value : value.toFixed(displayPrecision)} min={min} max={max} step={step} disabled={disabled} onChange={(event) => { const next = event.currentTarget.valueAsNumber; if (Number.isFinite(next)) onChange(clamp(next, min, max)); }} onBlur={(event) => { event.currentTarget.value = displayPrecision === undefined ? String(value) : value.toFixed(displayPrecision); }} className="h-9 border-[#b9ced3] bg-white pr-9 text-right font-mono text-sm" />
-          <span className="pointer-events-none absolute right-3 top-2.5 text-xs text-[#52717a]">{unit}</span>
+      <div className="mb-2.5 flex items-center justify-between gap-3">
+        <div className="min-w-0"><Label htmlFor={id} className="text-sm font-semibold">{label}</Label>{detail && <p className="mt-0.5 text-xs text-jb-muted">{detail}</p>}</div>
+        <div className="relative w-[104px] shrink-0">
+          <Input id={id} type="number" inputMode="decimal" value={displayPrecision === undefined ? value : value.toFixed(displayPrecision)} min={min} max={max} step={step} disabled={disabled} onChange={(event) => { const next = event.currentTarget.valueAsNumber; if (Number.isFinite(next)) onChange(clamp(next, min, max)); }} onBlur={(event) => { event.currentTarget.value = displayPrecision === undefined ? String(value) : value.toFixed(displayPrecision); }} className="h-[38px] rounded-none border-jb-line bg-jb-card pr-[38px] text-right text-sm tabular-nums" />
+          <span className="pointer-events-none absolute top-1/2 right-2.5 -translate-y-1/2 text-xs text-jb-muted">{unit}</span>
         </div>
       </div>
-      <Slider value={[value]} min={min} max={max} step={step} disabled={disabled} onValueChange={(values) => { const next = typeof values === 'number' ? values : values[0]; if (Number.isFinite(next)) onChange(next); }} className="[&_[data-slot=slider-range]]:bg-[#0c697a] [&_[data-slot=slider-thumb]]:border-[#0c697a]" />
-      {rangeLabels && <div className="mt-1 flex justify-between text-xs font-medium text-[#648087]"><span>{rangeLabels[0]}</span><span>{rangeLabels[1]}</span></div>}
+      <Slider value={[value]} min={min} max={max} step={step} disabled={disabled} onValueChange={(values) => { const next = typeof values === 'number' ? values : values[0]; if (Number.isFinite(next)) onChange(next); }} className="py-2" />
+      {rangeLabels && <div className="mt-0.5 flex justify-between text-xs text-jb-muted"><span>{rangeLabels[0]}</span><span>{rangeLabels[1]}</span></div>}
     </div>
   );
 }
 
 function ToggleRow({ id, label, description, checked, onCheckedChange }: { id: string; label: string; description?: string; checked: boolean; onCheckedChange: (value: boolean) => void }) {
-  return <div className="flex items-center justify-between gap-4"><div><Label htmlFor={id} className="cursor-pointer text-sm font-semibold">{label}</Label>{description && <p className="mt-0.5 text-xs text-[#52717a]">{description}</p>}</div><Switch id={id} checked={checked} onCheckedChange={onCheckedChange} className="data-checked:bg-[#0c697a]" /></div>;
+  return <div className="flex min-h-11 items-center justify-between gap-4"><div><Label htmlFor={id} className="cursor-pointer text-sm font-semibold">{label}</Label>{description && <p className="mt-0.5 text-xs leading-[1.55] text-jb-muted">{description}</p>}</div><Switch id={id} checked={checked} onCheckedChange={onCheckedChange} /></div>;
 }
 
-function ChoiceGroup({ label, detail, value, options, onChange, disabled = false }: { label: string; detail?: string; value: string; options: Array<[string, string]>; onChange: (value: string) => void; disabled?: boolean }) {
+function ChoiceGroup({ label, hideLabel = false, detail, value, options, onChange, disabled = false, columns = 2, firstFullWidth = false }: { label: string; hideLabel?: boolean; detail?: string; value: string; options: Array<[string, string]>; onChange: (value: string) => void; disabled?: boolean; columns?: 2 | 4; firstFullWidth?: boolean }) {
   const name = label.toLowerCase().replaceAll(' ', '-');
-  return <div className={disabled ? 'opacity-45' : ''}><div className="mb-2"><p className="text-sm font-semibold">{label}</p>{detail && <p className="mt-0.5 text-xs text-[#52717a]">{detail}</p>}</div><div className="grid grid-cols-2 gap-2">{options.map(([option, text]) => <label key={option} className="relative"><input type="radio" name={name} value={option} checked={value === option} disabled={disabled} onChange={() => onChange(option)} className="peer sr-only" /><span className={`block cursor-pointer rounded-lg border px-3 py-2 text-center text-sm font-medium transition peer-focus-visible:ring-3 peer-focus-visible:ring-[#0c697a]/30 ${value === option ? 'border-[#0c697a] bg-[#dff5f0] text-[#073f4b]' : 'border-[#cbd9dd] bg-white text-[#52717a] hover:border-[#87a8af]'} peer-disabled:cursor-not-allowed`}>{text}</span></label>)}</div></div>;
+  return (
+    <div role="radiogroup" aria-label={label} className={disabled ? 'opacity-45' : ''}>
+      {!hideLabel && <div className="mb-2"><p className="text-sm font-semibold">{label}</p>{detail && <p className="mt-0.5 text-xs text-jb-muted">{detail}</p>}</div>}
+      <div className={`grid gap-2 ${columns === 4 ? 'grid-cols-4' : 'grid-cols-2'}`}>
+        {options.map(([option, text], index) => (
+          <label key={option} className={`relative ${firstFullWidth && index === 0 ? 'col-span-2' : ''}`}>
+            <input type="radio" name={name} value={option} checked={value === option} disabled={disabled} onChange={() => onChange(option)} className="peer sr-only" />
+            <span className={`flex min-h-11 cursor-pointer items-center justify-center border px-2.5 py-2 text-center text-sm transition peer-focus-visible:outline-3 peer-focus-visible:outline-offset-3 peer-focus-visible:outline-jb-focus peer-disabled:cursor-not-allowed ${value === option ? 'border-[#8f953d] bg-jb-citron font-semibold text-[#24251f]' : 'border-jb-line bg-jb-card font-medium hover:border-jb-ink'}`}>{text}</span>
+          </label>
+        ))}
+      </div>
+    </div>
+  );
 }

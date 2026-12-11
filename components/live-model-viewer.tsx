@@ -123,7 +123,7 @@ function addLogoTransformControls(model: THREE.Group) {
   controls.name = 'logo-transform-controls';
   controls.userData = { minX: box.min.x, maxX: box.max.x, minZ: box.min.z, maxZ: box.max.z };
   const frameY = -0.22;
-  const frameColor = '#e7ffb1';
+  const frameColor = '#e8ed62';
   const outline = makeLine([
     box.min.x, frameY, box.min.z, box.max.x, frameY, box.min.z,
     box.max.x, frameY, box.min.z, box.max.x, frameY, box.max.z,
@@ -283,7 +283,7 @@ export function LiveModelViewer(props: ViewerProps) {
     const container = mount.current;
     if (!container) return;
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color('#063d4a');
+    scene.background = new THREE.Color('#24251f');
     const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 2000);
     camera.position.set(115, 82, 135);
     const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
@@ -301,19 +301,19 @@ export function LiveModelViewer(props: ViewerProps) {
     controls.target.set(0, 18, 0);
     controls.update();
 
-    scene.add(new THREE.HemisphereLight('#e4fff6', '#012c36', 2.15));
-    scene.add(new THREE.AmbientLight('#dff5f0', 0.55));
+    scene.add(new THREE.HemisphereLight('#fbfbef', '#2e3027', 2.15));
+    scene.add(new THREE.AmbientLight('#f3f3e9', 0.55));
     const key = new THREE.DirectionalLight('#ffffff', 2.8);
     key.position.set(45, 85, 70);
     key.castShadow = true;
     scene.add(key);
-    const fill = new THREE.DirectionalLight('#7bd7cd', 1.1);
+    const fill = new THREE.DirectionalLight('#eef1a6', 1.1);
     fill.position.set(-60, 25, -45);
     scene.add(fill);
 
     const ground = new THREE.Mesh(
       new THREE.PlaneGeometry(1000, 1000),
-      new THREE.ShadowMaterial({ color: '#001f27', opacity: 0.2 }),
+      new THREE.ShadowMaterial({ color: '#000000', opacity: 0.28 }),
     );
     ground.rotation.x = -Math.PI / 2;
     ground.receiveShadow = true;
@@ -671,7 +671,7 @@ export function LiveModelViewer(props: ViewerProps) {
         className="absolute inset-0 cursor-grab touch-none overflow-hidden [&>canvas]:block active:cursor-grabbing"
         aria-label="Rotatable 3D model of the hex sticker holder"
       />
-      <div className="pointer-events-none absolute bottom-4 left-4 rounded-md border border-white/15 bg-[#063d4a]/80 px-3 py-2 font-mono text-[11px] text-[#dff5f0] backdrop-blur">
+      <div className="pointer-events-none absolute bottom-3.5 left-4 border border-[#3c3e33] bg-[#24251f]/80 px-2.5 py-1.5 text-[11px] text-[#babbac]">
         Drag to rotate · Scroll to zoom
       </div>
     </div>

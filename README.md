@@ -1,6 +1,6 @@
 # Hex Sticker Holder
 
-Hex Sticker Holder creates printable STL files for hex sticker holders in your browser. It is deployed at [jamesblair.me/tools/sticker-holder](https://www.jamesblair.me/tools/sticker-holder/).
+Hex Sticker Holder creates printable STL files for hex sticker holders in your browser. It is deployed at [jamesblair.me/tools/sticker-holder](https://jamesblair.me/tools/sticker-holder/) and styled to match the rest of jamesblair.me. The palette lives as `--jb-*` tokens in `app/globals.css`, copied from the site's `css/tokens.css`.
 
 ## Start
 
